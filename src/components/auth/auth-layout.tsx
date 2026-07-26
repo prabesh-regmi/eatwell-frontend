@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import authSide from "@/assets/images/auth-side.jpg";
 import { BrandLogo } from "@/components/brand-logo";
-import { withBasePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
 /** Auth shell — #f8f8f8 form panel left, photo panel right. */
@@ -39,7 +39,7 @@ export function AuthLayout({
 
       <section className="relative hidden overflow-hidden text-[#eef8f9] lg:flex">
         <Image
-          src={withBasePath("/images/auth-side.jpg")}
+          src={authSide}
           alt=""
           fill
           priority
