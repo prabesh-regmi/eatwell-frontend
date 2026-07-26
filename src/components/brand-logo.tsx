@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 
+import { withBasePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
 const LOGO_SRC = {
   /** White mark on dark — for green navbar / dark panels */
-  onDark: "/images/eatwell-logo.png",
+  onDark: withBasePath("/images/eatwell-logo.png"),
   /** Green circle mark — for white / light panels (sidebar) */
-  onLight: "/images/eatwell-logo-on-light.png",
+  onLight: withBasePath("/images/eatwell-logo-on-light.png"),
 } as const;
 
 /** EatWell circular mark (includes EAT / WELL wordmark). */

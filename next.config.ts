@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   basePath,
   assetPrefix: basePath || undefined,
   trailingSlash: Boolean(basePath),
+  // Expose to client so public asset URLs work with next/image (unoptimized).
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
 };
 
 export default nextConfig;
