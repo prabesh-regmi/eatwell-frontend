@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-sidebar-subtle: var(--sidebar-subtle);
+    --color-sidebar-nav: var(--sidebar-nav);
+    --color-sidebar-highlight: var(--sidebar-highlight);
+    --color-sidebar-highlight-bright: var(--sidebar-highlight-bright);
+    --color-sidebar-highlight-soft: var(--sidebar-highlight-soft);
+    --color-sidebar-panel-deep: var(--sidebar-panel-deep);
+    --color-sidebar-panel-mid: var(--sidebar-panel-mid);
+    --color-sidebar-panel-light: var(--sidebar-panel-light);
+    --color-sidebar-tree: var(--sidebar-tree);
+    --color-sidebar-glow: var(--sidebar-glow);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* EatWell brand tokens */
+    --background: #f8f8f8;
+    --foreground: #202020;
+    --card: #ffffff;
+    --card-foreground: #202020;
+    --popover: #ffffff;
+    --popover-foreground: #202020;
+    --primary: #009F4F;
+    --primary-foreground: #eef8f9;
+    --secondary: #eef8f9;
+    --secondary-foreground: #0a5429;
+    --muted: #ececec;
+    --muted-foreground: #5a5a5a;
+    --accent: #e8f6ee;
+    --accent-foreground: #0a5429;
+    --destructive: #ff604f;
+    --border: #d9e5dd;
+    --input: #d9e5dd;
+    --ring: #009F4F;
+    --chart-1: #009F4F;
+    --chart-2: #126500;
+    --chart-3: #0a5429;
+    --chart-4: #ff604f;
+    --chart-5: #202020;
+    --radius: 0.375rem;
+    /* Sidebar shell — light panel (green chrome lives in the top navbar) */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #202020;
+    --sidebar-primary: #009F4F;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e8f6ee;
+    --sidebar-accent-foreground: #0a5429;
+    --sidebar-border: #e2ebe6;
+    --sidebar-ring: #009F4F;
+    --sidebar-muted: #5a5a5a;
+    --sidebar-subtle: #8a8a8a;
+    --sidebar-nav: #5a5a5a;
+    --sidebar-highlight: #009F4F;
+    --sidebar-highlight-bright: #009F4F;
+    --sidebar-highlight-soft: #e8f6ee;
+    --sidebar-panel-deep: #ffffff;
+    --sidebar-panel-mid: #ffffff;
+    --sidebar-panel-light: #ffffff;
+    --sidebar-tree: #d9e5dd;
+    --sidebar-glow: #009F4F;
+    --brand-chrome: #009F4F;
+    --brand-chrome-active: #008a44;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+
+  /* Clickable UI should use pointer cursor */
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"],
+  [role="link"],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="reset"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Thin scrollbars for nested page regions (tables, side panels) */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--foreground) 42%, transparent);
+}
+
+.sidebar-menu-shadow {
+  box-shadow: 0 16px 48px color-mix(in oklab, var(--brand-chrome) 18%, transparent);
+}
+
+.sidebar-menu-header {
+  background-image: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--background) 70%
+  );
+}
+
+/* yet-another-react-lightbox — EatWell accents */
+.yarl__container {
+  --yarl__color_backdrop: rgba(12, 28, 20, 0.92);
+  --yarl__color_button: #eaf7f0;
+  --yarl__color_button_active: #b6ffd0;
+}
+.yarl__counter {
+  color: #c5e6d3;
+  font-weight: 600;
+}
+
+/* react-phone-number-input — match EatWell Input (h-11) */
+.eatwell-phone-input.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--input);
+  background: var(--card);
+  padding-inline: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eatwell-phone-input.PhoneInput:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
+  outline: none;
+}
+
+.eatwell-phone-input .PhoneInputCountry {
+  margin-right: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-right: 1px solid var(--border);
+  padding-right: 0.5rem;
+}
+
+.eatwell-phone-input .PhoneInputCountryIcon {
+  width: 1.35rem;
+  height: 1rem;
+  box-shadow: none;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.eatwell-phone-input .PhoneInputCountrySelect {
+  font-size: 0.875rem;
+}
+
+.eatwell-phone-input .PhoneInputCountrySelectArrow {
+  opacity: 0.55;
+  margin-left: 0.15rem;
+  border-top-width: 4px;
+  border-right-width: 4px;
+  border-left-width: 4px;
+  color: var(--muted-foreground);
+}
+
+.eatwell-phone-input .PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.eatwell-phone-input .PhoneInputInput::placeholder {
+  color: var(--muted-foreground);
+}
+
+.eatwell-phone-input.PhoneInput--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
